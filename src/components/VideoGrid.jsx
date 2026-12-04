@@ -5,22 +5,22 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const allWorks = [
   // Facebook / TikTok Reels Videos (1st)
-  // {
-  //   id: 4,
-  //   title: "Exploring Welimada Beauty",
-  //   desc: "සුද්දොත් ආදරේ කරන අපේ වැලිමඩ සොඳුරු ඉසව් ❤️🥰 මේ ඉරිදා Elite Auto Solutions EV & Hybrid Motorshow එකෙන් මුණගැහෙමු friends 🥰❤️",
-  //   category: "Reels",
-  //   img: "./Reels_01.jpg",
-  //   link: "https://www.facebook.com/share/v/1ESa4QeJZL/?mibextid=wwXIfr",
-  // },
-  // {
-  //   id: 5,
-  //   title: "Haputale to Haldummulla Scenic Route",
-  //   desc: "හපුතලේ සිට ඉදල්ගස්හින්න හරහා හල්දුම්මුල්ල දක්වා දිවෙන අතිසුන්දර මාර්ගයේ කතාන්දරය 🥰🥰මේ රූට් එක යන ඔයාලට බොරලන්දෙ Tea Sprig Villa එක highly recommend කරන්න පුළුවන් ❤️. Tea Sprig Villa 075 180 6504",
-  //   category: "Reels",
-  //   img: "./Reels_02.jpg",
-  //   link: "https://www.facebook.com/share/v/1K9i8tqBVm/?mibextid=wwXIfr",
-  // },
+  {
+    id: 4,
+    title: "Exploring Welimada Beauty",
+    desc: "සුද්දොත් ආදරේ කරන අපේ වැලිමඩ සොඳුරු ඉසව් ❤️🥰 මේ ඉරිදා Elite Auto Solutions EV & Hybrid Motorshow එකෙන් මුණගැහෙමු friends 🥰❤️",
+    category: "Reels",
+    img: "./Reels_01.jpg",
+    link: "https://www.facebook.com/share/v/1ESa4QeJZL/?mibextid=wwXIfr",
+  },
+  {
+    id: 5,
+    title: "Haputale to Haldummulla Scenic Route",
+    desc: "හපුතලේ සිට ඉදල්ගස්හින්න හරහා හල්දුම්මුල්ල දක්වා දිවෙන අතිසුන්දර මාර්ගයේ කතාන්දරය 🥰🥰මේ රූට් එක යන ඔයාලට බොරලන්දෙ Tea Sprig Villa එක highly recommend කරන්න පුළුවන් ❤️. Tea Sprig Villa 075 180 6504",
+    category: "Reels",
+    img: "./Reels_02.jpg",
+    link: "https://www.facebook.com/share/v/1K9i8tqBVm/?mibextid=wwXIfr",
+  },
   {
     id: 6,
     title: "Tea Sprig Villa - Boralanda",
@@ -37,14 +37,14 @@ const allWorks = [
     img: "./Reels_04.jpg",
     link: "https://www.facebook.com/share/v/1CBp4Kujda/?mibextid=wwXIfr",
   },
-  // {
-  //   id: 8,
-  //   title: "Nuwara Eliya Travel Experience",
-  //   desc: "නුවරඑළියෙ එන අයට මෙන්න සුපිරි experience එකක් 🥰🥰.",
-  //   category: "Reels",
-  //   img: "./Reels_05.jpg",
-  //   link: "https://www.facebook.com/share/v/1d8eAzq3g1/?mibextid=wwXIfr",
-  // },
+  {
+    id: 8,
+    title: "Nuwara Eliya Travel Experience",
+    desc: "නුවරඑළියෙ එන අයට මෙන්න සුපිරි experience එකක් 🥰🥰.",
+    category: "Reels",
+    img: "./Reels_05.jpg",
+    link: "https://www.facebook.com/share/v/1d8eAzq3g1/?mibextid=wwXIfr",
+  },
 
   // YouTube Videos (Last)
   {
