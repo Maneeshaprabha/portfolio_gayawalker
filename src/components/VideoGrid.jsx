@@ -74,12 +74,13 @@ const allWorks = [
 ];
 
 export default function VideoGrid() {
-  // 1. Changed default active tab to 'Reels'
   const [activeTab, setActiveTab] = useState('Reels');
   const [isHovered, setIsHovered] = useState(false);
   const scrollRef = useRef(null);
 
   const filteredWorks = allWorks.filter(work => work.category === activeTab);
+  // කාඩ් 3ක් හෝ ඊට අඩු නම් මැදට (Center) ගන්නවා
+  const isFewItems = filteredWorks.length <= 3;
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -89,7 +90,7 @@ export default function VideoGrid() {
 
   useEffect(() => {
     let interval;
-    if (!isHovered && filteredWorks.length > 1) {
+    if (!isHovered && filteredWorks.length > 3) {
       interval = setInterval(() => {
         if (scrollRef.current) {
           const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
@@ -97,7 +98,7 @@ export default function VideoGrid() {
           if (scrollLeft + clientWidth >= scrollWidth - 10) {
             scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
           } else {
-            scrollRef.current.scrollBy({ left: 380, behavior: 'smooth' });
+            scrollRef.current.scrollBy({ left: 330, behavior: 'smooth' });
           }
         }
       }, 3500); 
@@ -106,10 +107,10 @@ export default function VideoGrid() {
   }, [isHovered, filteredWorks.length]);
 
   const scrollLeft = () => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: -380, behavior: 'smooth' });
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: -330, behavior: 'smooth' });
   };
   const scrollRight = () => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: 380, behavior: 'smooth' });
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: 330, behavior: 'smooth' });
   };
 
   return (
@@ -136,7 +137,7 @@ export default function VideoGrid() {
         </motion.p>
       </div>
 
-      {/* Modern Animated Tabs - 2. Reordered to ['Reels', 'YouTube'] */}
+      {/* Modern Animated Tabs */}
       <div className="flex space-x-2 bg-zinc-900/60 backdrop-blur-xl p-1.5 rounded-2xl mb-12 border border-zinc-800/50 shadow-2xl relative z-10">
         {['Reels', 'YouTube'].map((tab) => (
           <button 
@@ -158,30 +159,38 @@ export default function VideoGrid() {
         ))}
       </div>
 
-      {/* Navigation Arrows */}
-      <div className="w-full max-w-7xl px-6 flex justify-end mb-6 space-x-3 relative z-10">
-        <button onClick={scrollLeft} className="p-3 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800 hover:bg-[#0BB671] hover:border-[#0BB671] hover:text-black text-white transition-all duration-300 shadow-lg">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
-        </button>
-        <button onClick={scrollRight} className="p-3 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800 hover:bg-[#0BB671] hover:border-[#0BB671] hover:text-black text-white transition-all duration-300 shadow-lg">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
-        </button>
-      </div>
+      {/* Navigation Arrows - කාඩ් 3කට වඩා වැඩි නම් විතරක් පෙන්වයි */}
+      {!isFewItems && (
+        <div className="w-full max-w-7xl px-6 flex justify-end mb-6 space-x-3 relative z-10">
+          <button onClick={scrollLeft} className="p-3 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800 hover:bg-[#0BB671] hover:border-[#0BB671] hover:text-black text-white transition-all duration-300 shadow-lg">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <button onClick={scrollRight} className="p-3 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800 hover:bg-[#0BB671] hover:border-[#0BB671] hover:text-black text-white transition-all duration-300 shadow-lg">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      )}
 
-      {/* Scrollable Cards Container */}
+      {/* Scrollable / Centered Cards Container */}
       <div 
         className="w-full relative"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Edge Fade Masks for modern look */}
-        <div className="absolute top-0 left-0 w-8 md:w-24 h-full bg-gradient-to-r from-[#111111] to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute top-0 right-0 w-8 md:w-24 h-full bg-gradient-to-l from-[#111111] to-transparent z-10 pointer-events-none"></div>
+        {/* Edge Fade Masks - කාඩ් ගොඩක් තියෙනකොට විතරක් පෙන්වයි */}
+        {!isFewItems && (
+          <>
+            <div className="absolute top-0 left-0 w-8 md:w-24 h-full bg-gradient-to-r from-[#111111] to-transparent z-10 pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-8 md:w-24 h-full bg-gradient-to-l from-[#111111] to-transparent z-10 pointer-events-none"></div>
+          </>
+        )}
 
         <motion.div 
           ref={scrollRef}
           layout 
-          className="flex space-x-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-12 px-6 md:px-24"
+          className={`flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-12 px-6 ${
+            isFewItems ? 'md:justify-center' : 'md:px-24'
+          }`}
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           <AnimatePresence mode="popLayout">
@@ -194,10 +203,14 @@ export default function VideoGrid() {
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
                 transition={{ duration: 0.4, type: "spring", stiffness: 200, damping: 20 }}
                 onClick={() => window.open(work.link, '_blank')}
-                className="min-w-[320px] md:min-w-[400px] bg-zinc-900/40 backdrop-blur-sm rounded-3xl overflow-hidden snap-center border border-zinc-800/50 hover:border-[#0BB671]/40 transition-all duration-500 flex flex-col group cursor-pointer shadow-xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
+                className={`${
+                  activeTab === 'Reels' 
+                    ? 'min-w-[290px] max-w-[320px] md:min-w-[320px]' 
+                    : 'min-w-[320px] max-w-[420px] md:min-w-[400px]'
+                } bg-zinc-900/40 backdrop-blur-sm rounded-3xl overflow-hidden snap-center border border-zinc-800/50 hover:border-[#0BB671]/40 transition-all duration-500 flex flex-col group cursor-pointer shadow-xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]`}
               >
                 {/* Modern Image Section */}
-                <div className={`w-full overflow-hidden relative ${activeTab === 'Reels' ? 'h-[420px]' : 'h-64'} m-2 rounded-2xl`}>
+                <div className={`overflow-hidden relative ${activeTab === 'Reels' ? 'h-[400px]' : 'h-64'} m-2.5 rounded-2xl`}>
                   <img 
                     src={work.img} 
                     alt={work.title} 
@@ -212,17 +225,17 @@ export default function VideoGrid() {
                   </div>
 
                   {/* Category Badge */}
-                  <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-white border border-white/10">
+                  <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-white border border-white/10">
                     {work.category}
                   </div>
                 </div>
 
                 {/* Card Content */}
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-[#0BB671] transition-colors line-clamp-1">
+                <div className="p-5 pt-3 flex flex-col flex-grow">
+                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#0BB671] transition-colors line-clamp-1">
                     {work.title}
                   </h3>
-                  <p className="text-zinc-400 text-sm mb-6 flex-grow leading-relaxed line-clamp-2">
+                  <p className="text-zinc-400 text-sm mb-5 flex-grow leading-relaxed line-clamp-2">
                     {work.desc}
                   </p>
                   
