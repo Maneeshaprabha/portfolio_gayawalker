@@ -15,20 +15,20 @@ const allWorks = [
   },
   {
     id: 2,
-    title: "Must-Visit Places in Ambewela",
-    desc: "අඹේවෙල ගියොත් මේ තැන්වලට යන්න අමතක කරන්න එපා ",
+    title: "Isolated Village Ampana, in Kithulgala, Sri Lank",
+    desc: "කිතුල්ගල හුදකලාවුනු අම්පාන ගමේ සුන්දරත්වය සොයා ",
     category: "YouTube",
-    img: "./YouTube_02.jpg",
-    link: "https://www.youtube.com/watch?v=PczV17NaQX0", 
+    img: "./YouTube_04.jpg",
+    link: "https://youtu.be/Jh80qYQTj_0?si=fmlYye2IHd-p1PSx", 
   },
-  {
-    id: 3,
-    title: "Boralanda to Horton Plains",
-    desc: "බොරලන්ද සිට ඔහිය හරහා හෝටන්තැන්නට",
-    category: "YouTube",
-    img: "./YouTube_03.jpg",
-    link: "https://youtu.be/0wbwAciF3IM?si=WDakcWdHA2oxZthv", 
-  },
+  // {
+  //   id: 3,
+  //   title: "Boralanda to Horton Plains",
+  //   desc: "බොරලන්ද සිට ඔහිය හරහා හෝටන්තැන්නට",
+  //   category: "YouTube",
+  //   img: "./YouTube_03.jpg",
+  //   link: "https://youtu.be/0wbwAciF3IM?si=WDakcWdHA2oxZthv", 
+  // },
   
   // Facebook / TikTok Reels Videos
   {
@@ -72,8 +72,10 @@ const allWorks = [
     link: "https://www.facebook.com/share/v/1d8eAzq3g1/?mibextid=wwXIfr",
   }
 ];
+
 export default function VideoGrid() {
-  const [activeTab, setActiveTab] = useState('YouTube');
+  // 1. Changed default active tab to 'Reels'
+  const [activeTab, setActiveTab] = useState('Reels');
   const [isHovered, setIsHovered] = useState(false);
   const scrollRef = useRef(null);
 
@@ -111,7 +113,6 @@ export default function VideoGrid() {
   };
 
   return (
-    // මෙහි id="portfolio" යන්න එකතු කර ඇත
     <section id="portfolio" className="py-24 bg-[#111111] flex flex-col items-center overflow-hidden relative scroll-mt-24">
       
       {/* Title & Subtitle */}
@@ -135,9 +136,9 @@ export default function VideoGrid() {
         </motion.p>
       </div>
 
-      {/* Modern Animated Tabs */}
+      {/* Modern Animated Tabs - 2. Reordered to ['Reels', 'YouTube'] */}
       <div className="flex space-x-2 bg-zinc-900/60 backdrop-blur-xl p-1.5 rounded-2xl mb-12 border border-zinc-800/50 shadow-2xl relative z-10">
-        {['YouTube', 'Reels'].map((tab) => (
+        {['Reels', 'YouTube'].map((tab) => (
           <button 
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -192,7 +193,7 @@ export default function VideoGrid() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
                 transition={{ duration: 0.4, type: "spring", stiffness: 200, damping: 20 }}
-                onClick={() => window.open(work.link, '_blank')} // Video එක Open වීම
+                onClick={() => window.open(work.link, '_blank')}
                 className="min-w-[320px] md:min-w-[400px] bg-zinc-900/40 backdrop-blur-sm rounded-3xl overflow-hidden snap-center border border-zinc-800/50 hover:border-[#0BB671]/40 transition-all duration-500 flex flex-col group cursor-pointer shadow-xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
               >
                 {/* Modern Image Section */}
