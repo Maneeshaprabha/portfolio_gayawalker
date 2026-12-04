@@ -4,33 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const allWorks = [
-  // YouTube Videos
-  {
-    id: 1,
-    title: "Andriyala Boutique Hotel Diyatalawa",
-    desc: "සීතල උඩරට නිවාඩුවකට හොඳම නවාතැන - A complete walkthrough.",
-    category: "YouTube",
-    img: "./YouTube_01.jpg", 
-    link: "https://youtu.be/eJU2qAz7zc8?si=TjHSzfg5jKeOFViA",
-  },
-  {
-    id: 2,
-    title: "Isolated Village Ampana, in Kithulgala, Sri Lank",
-    desc: "කිතුල්ගල හුදකලාවුනු අම්පාන ගමේ සුන්දරත්වය සොයා ",
-    category: "YouTube",
-    img: "./YouTube_04.jpg",
-    link: "https://youtu.be/Jh80qYQTj_0?si=fmlYye2IHd-p1PSx", 
-  },
-  // {
-  //   id: 3,
-  //   title: "Boralanda to Horton Plains",
-  //   desc: "බොරලන්ද සිට ඔහිය හරහා හෝටන්තැන්නට",
-  //   category: "YouTube",
-  //   img: "./YouTube_03.jpg",
-  //   link: "https://youtu.be/0wbwAciF3IM?si=WDakcWdHA2oxZthv", 
-  // },
-  
-  // Facebook / TikTok Reels Videos
+  // Facebook / TikTok Reels Videos (1st)
   // {
   //   id: 4,
   //   title: "Exploring Welimada Beauty",
@@ -70,17 +44,42 @@ const allWorks = [
   //   category: "Reels",
   //   img: "./Reels_05.jpg",
   //   link: "https://www.facebook.com/share/v/1d8eAzq3g1/?mibextid=wwXIfr",
+  // },
+
+  // YouTube Videos (Last)
+  {
+    id: 1,
+    title: "Andriyala Boutique Hotel Diyatalawa",
+    desc: "සීතල උඩරට නිවාඩුවකට හොඳම නවාතැන - A complete walkthrough.",
+    category: "YouTube",
+    img: "./YouTube_01.jpg", 
+    link: "https://youtu.be/eJU2qAz7zc8?si=TjHSzfg5jKeOFViA",
+  },
+  {
+    id: 2,
+    title: "Isolated Village Ampana, in Kithulgala, Sri Lank",
+    desc: "කිතුල්ගල හුදකලාවුනු අම්පාන ගමේ සුන්දරත්වය සොයා ",
+    category: "YouTube",
+    img: "./YouTube_04.jpg",
+    link: "https://youtu.be/Jh80qYQTj_0?si=fmlYye2IHd-p1PSx", 
+  },
+  // {
+  //   id: 3,
+  //   title: "Boralanda to Horton Plains",
+  //   desc: "බොරලන්ද සිට ඔහිය හරහා හෝටන්තැන්නට",
+  //   category: "YouTube",
+  //   img: "./YouTube_03.jpg",
+  //   link: "https://youtu.be/0wbwAciF3IM?si=WDakcWdHA2oxZthv", 
   // }
 ];
 
 export default function VideoGrid() {
+  // Desktop සහ Mobile දෙකේම මුලින්ම Reels active වේ
   const [activeTab, setActiveTab] = useState('Reels');
   const [isHovered, setIsHovered] = useState(false);
   const scrollRef = useRef(null);
 
   const filteredWorks = allWorks.filter(work => work.category === activeTab);
-  // කාඩ් 3ක් හෝ ඊට අඩු නම් මැදට (Center) ගන්නවා
-  const isFewItems = filteredWorks.length <= 3;
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -90,7 +89,7 @@ export default function VideoGrid() {
 
   useEffect(() => {
     let interval;
-    if (!isHovered && filteredWorks.length > 3) {
+    if (!isHovered && filteredWorks.length > 1) {
       interval = setInterval(() => {
         if (scrollRef.current) {
           const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
@@ -98,7 +97,7 @@ export default function VideoGrid() {
           if (scrollLeft + clientWidth >= scrollWidth - 10) {
             scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
           } else {
-            scrollRef.current.scrollBy({ left: 330, behavior: 'smooth' });
+            scrollRef.current.scrollBy({ left: 300, behavior: 'smooth' });
           }
         }
       }, 3500); 
@@ -107,22 +106,22 @@ export default function VideoGrid() {
   }, [isHovered, filteredWorks.length]);
 
   const scrollLeft = () => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: -330, behavior: 'smooth' });
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: -300, behavior: 'smooth' });
   };
   const scrollRight = () => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: 330, behavior: 'smooth' });
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: 300, behavior: 'smooth' });
   };
 
   return (
-    <section id="portfolio" className="py-24 bg-[#111111] flex flex-col items-center overflow-hidden relative scroll-mt-24">
+    <section id="portfolio" className="py-16 md:py-24 bg-[#111111] flex flex-col items-center overflow-hidden relative scroll-mt-24">
       
       {/* Title & Subtitle */}
-      <div className="text-center mb-12 px-6 relative z-10">
+      <div className="text-center mb-10 md:mb-12 px-6 relative z-10">
         <motion.h2 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight"
+          className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight"
         >
           Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0BB671] to-[#089159]">Work</span>
         </motion.h2>
@@ -131,19 +130,19 @@ export default function VideoGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-gray-400 max-w-2xl mx-auto text-lg"
+          className="text-gray-400 max-w-2xl mx-auto text-base md:text-lg"
         >
           Discover how we bring destinations to life through compelling visual storytelling.
         </motion.p>
       </div>
 
-      {/* Modern Animated Tabs */}
-      <div className="flex space-x-2 bg-zinc-900/60 backdrop-blur-xl p-1.5 rounded-2xl mb-12 border border-zinc-800/50 shadow-2xl relative z-10">
+      {/* Modern Animated Tabs - Reels 1st, YouTube 2nd */}
+      <div className="flex space-x-2 bg-zinc-900/60 backdrop-blur-xl p-1.5 rounded-2xl mb-8 md:mb-12 border border-zinc-800/50 shadow-2xl relative z-10">
         {['Reels', 'YouTube'].map((tab) => (
           <button 
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className="relative px-8 py-3 rounded-xl font-semibold text-sm transition-colors outline-none"
+            className="relative px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl font-semibold text-sm transition-colors outline-none"
           >
             {activeTab === tab && (
               <motion.div 
@@ -159,38 +158,28 @@ export default function VideoGrid() {
         ))}
       </div>
 
-      {/* Navigation Arrows - කාඩ් 3කට වඩා වැඩි නම් විතරක් පෙන්වයි */}
-      {!isFewItems && (
-        <div className="w-full max-w-7xl px-6 flex justify-end mb-6 space-x-3 relative z-10">
-          <button onClick={scrollLeft} className="p-3 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800 hover:bg-[#0BB671] hover:border-[#0BB671] hover:text-black text-white transition-all duration-300 shadow-lg">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
-          </button>
-          <button onClick={scrollRight} className="p-3 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800 hover:bg-[#0BB671] hover:border-[#0BB671] hover:text-black text-white transition-all duration-300 shadow-lg">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
-          </button>
-        </div>
-      )}
+      {/* Navigation Arrows */}
+      <div className="w-full max-w-7xl px-6 flex justify-end mb-4 md:mb-6 space-x-3 relative z-10">
+        <button onClick={scrollLeft} aria-label="Scroll Left" className="p-2.5 md:p-3 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800 hover:bg-[#0BB671] hover:border-[#0BB671] hover:text-black text-white transition-all duration-300 shadow-lg">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button onClick={scrollRight} aria-label="Scroll Right" className="p-2.5 md:p-3 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800 hover:bg-[#0BB671] hover:border-[#0BB671] hover:text-black text-white transition-all duration-300 shadow-lg">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
 
-      {/* Scrollable / Centered Cards Container */}
+      {/* Scrollable Cards Container - Mobile & Desktop Responsive */}
       <div 
-        className="w-full relative"
+        className="w-full max-w-7xl relative"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onTouchStart={() => setIsHovered(true)}
+        onTouchEnd={() => setIsHovered(false)}
       >
-        {/* Edge Fade Masks - කාඩ් ගොඩක් තියෙනකොට විතරක් පෙන්වයි */}
-        {!isFewItems && (
-          <>
-            <div className="absolute top-0 left-0 w-8 md:w-24 h-full bg-gradient-to-r from-[#111111] to-transparent z-10 pointer-events-none"></div>
-            <div className="absolute top-0 right-0 w-8 md:w-24 h-full bg-gradient-to-l from-[#111111] to-transparent z-10 pointer-events-none"></div>
-          </>
-        )}
-
         <motion.div 
           ref={scrollRef}
           layout 
-          className={`flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-12 px-6 ${
-            isFewItems ? 'md:justify-center' : 'md:px-24'
-          }`}
+          className="flex space-x-4 md:space-x-6 overflow-x-auto snap-x snap-mandatory scroll-pl-6 hide-scrollbar pb-10 md:pb-12 px-6"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           <AnimatePresence mode="popLayout">
@@ -205,12 +194,12 @@ export default function VideoGrid() {
                 onClick={() => window.open(work.link, '_blank')}
                 className={`${
                   activeTab === 'Reels' 
-                    ? 'min-w-[290px] max-w-[320px] md:min-w-[320px]' 
-                    : 'min-w-[320px] max-w-[420px] md:min-w-[400px]'
-                } bg-zinc-900/40 backdrop-blur-sm rounded-3xl overflow-hidden snap-center border border-zinc-800/50 hover:border-[#0BB671]/40 transition-all duration-500 flex flex-col group cursor-pointer shadow-xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]`}
+                    ? 'min-w-[260px] sm:min-w-[280px] md:min-w-[300px]' 
+                    : 'min-w-[290px] sm:min-w-[330px] md:min-w-[400px]'
+                } bg-zinc-900/40 backdrop-blur-sm rounded-3xl overflow-hidden snap-start border border-zinc-800/50 hover:border-[#0BB671]/40 transition-all duration-500 flex flex-col group cursor-pointer shadow-xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]`}
               >
                 {/* Modern Image Section */}
-                <div className={`overflow-hidden relative ${activeTab === 'Reels' ? 'h-[400px]' : 'h-64'} m-2.5 rounded-2xl`}>
+                <div className={`overflow-hidden relative ${activeTab === 'Reels' ? 'h-[360px] sm:h-[400px]' : 'h-52 sm:h-64'} m-2.5 rounded-2xl`}>
                   <img 
                     src={work.img} 
                     alt={work.title} 
@@ -219,8 +208,8 @@ export default function VideoGrid() {
                   
                   {/* Frosted Glass Play Button Overlay */}
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500 flex items-center justify-center backdrop-blur-[2px] opacity-0 group-hover:opacity-100">
-                    <div className="w-16 h-16 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center pl-1.5 shadow-[0_0_30px_rgba(11,182,113,0.3)] transform scale-50 group-hover:scale-100 transition-all duration-500 ease-out group-hover:bg-[#0BB671]">
-                      <svg className="w-7 h-7 text-white group-hover:text-black transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                    <div className="w-14 h-14 md:w-16 md:h-16 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center pl-1.5 shadow-[0_0_30px_rgba(11,182,113,0.3)] transform scale-50 group-hover:scale-100 transition-all duration-500 ease-out group-hover:bg-[#0BB671]">
+                      <svg className="w-6 h-6 md:w-7 md:h-7 text-white group-hover:text-black transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                     </div>
                   </div>
 
@@ -231,16 +220,16 @@ export default function VideoGrid() {
                 </div>
 
                 {/* Card Content */}
-                <div className="p-5 pt-3 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#0BB671] transition-colors line-clamp-1">
+                <div className="p-4 sm:p-5 pt-2 sm:pt-3 flex flex-col flex-grow">
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-[#0BB671] transition-colors line-clamp-1">
                     {work.title}
                   </h3>
-                  <p className="text-zinc-400 text-sm mb-5 flex-grow leading-relaxed line-clamp-2">
+                  <p className="text-zinc-400 text-xs sm:text-sm mb-4 sm:mb-5 flex-grow leading-relaxed line-clamp-2">
                     {work.desc}
                   </p>
                   
-                  <div className="flex justify-between items-center mt-auto pt-4 border-t border-zinc-800/50">
-                    <button className="flex items-center space-x-2 text-white group-hover:text-[#0BB671] font-semibold text-sm transition-colors">
+                  <div className="flex justify-between items-center mt-auto pt-3 sm:pt-4 border-t border-zinc-800/50">
+                    <button className="flex items-center space-x-2 text-white group-hover:text-[#0BB671] font-semibold text-xs sm:text-sm transition-colors">
                       <span className="relative overflow-hidden">
                         Watch Now
                         <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#0BB671] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
